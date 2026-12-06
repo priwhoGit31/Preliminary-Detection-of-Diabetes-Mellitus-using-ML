@@ -1,205 +1,83 @@
 # Diabetes Mellitus Prediction Using XGBoost
 
-## Project Overview
+An academic machine-learning project that explores diabetes-related health indicators and trains an XGBoost binary classifier using a structured health-indicators dataset. A Streamlit interface accepts encoded feature values and displays the model's class prediction and positive-class probability.
 
-Diabetes Mellitus Prediction is a machine learning project developed to explore the application of predictive analytics in identifying potential diabetes risk based on health, lifestyle, and demographic indicators.
-
-The project uses the **XGBoost (Extreme Gradient Boosting) classification algorithm** to analyse patient-related attributes and predict the likelihood of diabetes. A web-based interface built using **Streamlit** allows users to enter relevant health information and obtain a model-generated prediction.
-
-The project also incorporates exploratory data analysis, data preprocessing, model evaluation, and feature importance visualization to understand the dataset and examine the factors influencing predictions.
-
-## Objectives
-
-- Develop a machine learning model for binary diabetes classification.
-- Analyse health-related, lifestyle, and demographic attributes associated with diabetes.
-- Apply data preprocessing techniques to prepare the dataset for model training.
-- Implement an XGBoost classifier for predictive analysis.
-- Evaluate model performance using classification metrics and a confusion matrix.
-- Develop an interactive Streamlit application for user input and prediction.
-- Visualize important features influencing the model's predictions.
-
-## Technologies Used
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Machine Learning | XGBoost, Scikit-learn |
-| Data Processing | Pandas, NumPy |
-| Data Visualization | Matplotlib, Seaborn |
-| Web Framework | Streamlit |
-| Model Persistence | Pickle |
-| Development Environment | Jupyter Notebook, VS Code |
-
-## Dataset
-
-The project uses a diabetes health indicators dataset containing health-related and demographic information.
-
-The dataset includes attributes such as:
-
-- High Blood Pressure (HighBP)
-- High Cholesterol (HighChol)
-- Cholesterol Check (CholCheck)
-- Body Mass Index (BMI)
-- Smoking Status (Smoker)
-- Physical Activity (PhysActivity)
-- Fruit and Vegetable Consumption
-- General Health (GenHlth)
-- Physical and Mental Health
-- History of Stroke and Heart Disease
-- Age, Education, and Income
-
-**Target Variable:** `Diabetes_binary`
-
-The target variable represents a binary classification problem, where the model predicts one of two classes.
-
-*Note: The dataset is not included in this repository. Users must obtain the dataset from its original source and place the CSV file in the project directory.*
-
-## Methodology
-
-### 1. Data Preprocessing
-
-The dataset is loaded using Pandas and prepared for model training.
-
-Preprocessing steps include:
-- Separating independent features and the target variable.
-- Handling missing numerical values using mean imputation.
-- Handling missing target values using mode imputation.
-- Dividing the dataset into training and testing subsets.
-- Using stratified sampling to preserve the target-class distribution across the split.
-
-### 2. Model Development
-
-The project uses **XGBoost Classifier**, an ensemble learning algorithm based on gradient-boosted decision trees.
-
-The model is configured with the following parameters:
-
-| Parameter | Value |
-|---|---:|
-| Objective | binary:logistic |
-| Evaluation Metric | logloss |
-| Number of Estimators | 300 |
-| Maximum Depth | 5 |
-| Learning Rate | 0.1 |
-| Subsample | 0.8 |
-| Column Sample by Tree | 0.8 |
-| Random State | 42 |
-
-XGBoost was selected for its gradient boosting approach, ability to model complex feature relationships, and effectiveness in classification tasks.
-
-### 3. Model Evaluation
-
-The trained model is evaluated using a separate testing dataset.
-
-The evaluation includes:
-- Accuracy Score
-- Confusion Matrix
-- Prediction Probabilities
-- Feature Importance Visualization
-
-These evaluation methods help examine the model's classification performance and identify features contributing to its predictions.
-
-### 4. Streamlit Web Application
-
-A user-friendly interface is developed using Streamlit.
-
-The application organizes user inputs into four sections:
-
-- **Health Metrics:** Blood pressure, cholesterol, BMI, general health, and physical health indicators.
-- **Lifestyle & Habits:** Smoking, physical activity, fruit and vegetable consumption, and alcohol consumption.
-- **Medical History:** Stroke, heart disease, healthcare access, and related indicators.
-- **Demographics:** Age group, sex, education, and income.
-
-After entering the required information, users can click the prediction button to obtain the model's output and estimated prediction probability.
-
-### 5. Model Persistence
-
-The trained XGBoost model is saved using Python's Pickle module.
-
-This allows the Streamlit application to load the previously trained model rather than training it again whenever the application is launched.
-
-## Project Structure
+## Project structure
 
 ```text
-Diabetes-Mellitus-Prediction-Using-XGBoost/
-│
+Diabetes-Mellitus-Prediction/
 ├── app.py
 ├── train_model.py
 ├── requirements.txt
 ├── README.md
-└── .gitignore
+├── trail1.csv                 # Keep locally; check dataset license before sharing
+├── diabetes_model.pkl         # Generated by train_model.py
+└── notebooks/
+    ├── Modelclean.ipynb
+    └── PBL Visualisation.ipynb
 ```
 
-| File | Description |
-|---|---|
-| `app.py` | Streamlit application for user input and diabetes prediction. |
-| `train_model.py` | Data preprocessing, XGBoost training, model evaluation, and model saving. |
-| `requirements.txt` | Required Python libraries and dependencies. |
-| `README.md` | Project documentation. |
-| `.gitignore` | Specifies files and folders excluded from version control. |
+## Technologies
 
-## Installation and Execution
+- Python
+- Pandas and NumPy
+- Scikit-learn
+- XGBoost
+- Streamlit
+- Matplotlib and Seaborn
 
-### Prerequisites
+## Setup
 
-- Python 3.9 or later
-- pip package manager
-- Diabetes dataset CSV file (`trail1.csv`)
-
-### Step 1: Clone the Repository
+Use Python 3.10 or 3.11 if possible, create and activate a virtual environment, then install dependencies:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Diabetes-Mellitus-Prediction-Using-XGBoost.git
+python -m venv .venv
 ```
 
-### Step 2: Navigate to the Project Directory
+Windows:
 
 ```bash
-cd Diabetes-Mellitus-Prediction-Using-XGBoost
+.venv\Scripts\activate
 ```
 
-### Step 3: Install Dependencies
+Install packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Add the Dataset
+Place `trail1.csv` in the project root. The CSV must contain the `Diabetes_binary` target and the 21 feature columns expected by `train_model.py`.
 
-Place the `trail1.csv` dataset in the project directory.
-
-### Step 5: Train the Model
+## Train the model
 
 ```bash
 python train_model.py
 ```
 
-This trains the XGBoost classifier, evaluates its performance, and generates the saved model file `diabetes_model.pkl`.
+The script performs an 80:20 stratified train-test split, trains an XGBoost classifier, prints accuracy, positive-class precision and recall, ROC-AUC, a confusion matrix and a classification report, then saves `diabetes_model.pkl`.
 
-### Step 6: Launch the Application
+## Run the Streamlit app
 
 ```bash
 streamlit run app.py
 ```
 
-The Streamlit application will open in your default web browser.
+The app loads the saved model artifact and presents input controls for the dataset features.
 
-## Future Enhancements
+## Important data-encoding note
 
-- Improve classification performance, particularly for the minority diabetes class.
-- Explore class imbalance handling techniques.
-- Perform hyperparameter optimization.
-- Incorporate additional model evaluation metrics.
-- Improve the user interface and prediction experience.
-- Explore explainable AI techniques to provide better insights into model predictions.
+The application uses binary controls for binary features and category codes for Age, Education and Income. The Age labels shown use common BRFSS age-group descriptions; verify them against the exact source and version of the dataset before relying on those descriptions. Verify the meanings of the `Sex`, `Smoker`, Education and Income codes against the dataset documentation as well.
 
-## Disclaimer
+The model input values must use the same encoding as the training dataset. Do not enter actual age in years if the dataset stores age-group codes.
 
-This project is developed for academic and educational purposes to demonstrate the application of machine learning in healthcare-related predictive analysis.
+## Limitations
 
-The predictions generated by this application are experimental model outputs and **must not be considered medical diagnoses or a substitute for professional medical advice**.
+- This is an academic demonstration, not a clinically validated diagnostic tool.
+- Accuracy alone is not sufficient for imbalanced classification. Review positive-class recall, precision, confusion matrix and ROC-AUC.
+- The model's probability is not a clinically calibrated individual risk estimate.
+- Model quality depends on the dataset, preprocessing, feature encoding and evaluation design.
+- Only load pickle files generated by you or obtained from a trusted source; pickle deserialization can execute code.
 
-## Author
+## Dataset
 
-**Pritika Biswas**
-
-B.Tech – Computer Science and Engineering (Data Science)
+The dataset is not included in this repository template. Add attribution and a license/source note after confirming the dataset's provenance and redistribution terms.
